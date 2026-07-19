@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxeHaven | Property Inquiries</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+      <i class="fa-solid fa-house-chimney-window"></i> LuxeHaven
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-item">Home</a></li>
+      <li><a href="properties.html" class="nav-item">Properties</a></li>
+      <li><a href="bookings.html" class="nav-item">Book Visits</a></li>
+      <li><a href="inquiries.html" class="nav-item active">Inquiries</a></li>
+      <li><a href="customer_dashboard.html" class="nav-item" id="nav-dashboard-link">Dashboard</a></li>
+      <li><a href="admin_dashboard.html" class="nav-item" id="nav-admin-link">Admin Panel</a></li>
+    </ul>
+    <div class="nav-buttons" id="nav-auth-buttons">
+      <a href="login.html" class="btn btn-secondary">Login</a>
+      <a href="register.html" class="btn btn-primary">Register</a>
+    </div>
+  </nav>
+
+  <main class="section-container">
+    <div style="display: grid; grid-template-columns: 1.2fr 1.5fr; gap: 3rem; flex-wrap: wrap;">
+      
+      <!-- Inquiry Form Card -->
+      <div>
+        <div class="auth-wrapper" style="width: 100%; margin: 0; max-width: 100%;">
+          <div class="auth-header" style="text-align: left; margin-bottom: 1.5rem;">
+            <h2>Submit Property Inquiry</h2>
+            <p>Send your queries to the property owners or assigned agent.</p>
+          </div>
+
+          <div id="inquiry-alert-error" class="badge badge-danger text-center hidden" style="width: 100%; padding: 0.8rem; margin-bottom: 1.5rem; border-radius: var(--radius-sm); text-transform: none;">
+            Error submitting inquiry. Please check your session.
+          </div>
+          
+          <div id="inquiry-alert-success" class="badge badge-success text-center hidden" style="width: 100%; padding: 0.8rem; margin-bottom: 1.5rem; border-radius: var(--radius-sm); text-transform: none;">
+            Inquiry sent successfully!
+          </div>
+
+          <form id="standalone-inquiry-form">
+            <div class="form-group">
+              <label for="inq-cust-name-input">Customer Full Name</label>
+              <input type="text" id="inq-cust-name-input" required placeholder="Your full name">
+            </div>
+
+            <div class="form-group">
+              <label for="inq-property-select">Property Title</label>
+              <select id="inq-property-select" required>
+                <option value="">-- Select Property --</option>
+                <!-- Dynamically populated -->
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="inq-message-input">Message / Questions</label>
+              <textarea id="inq-message-input" required placeholder="e.g. Is home loan assistance available? When is the property ready for occupancy?"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.8rem; margin-top: 1rem;">
+              <i class="fa-solid fa-paper-plane"></i> Send Inquiry
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Inquiry History Grid -->
+      <div>
+        <h2 class="section-title">Inquiry History</h2>
+        <p class="section-subtitle" style="margin-bottom: 2rem;">Track responses to your submitted inquiries below.</p>
+        
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Inquiry Date</th>
+                <th>Message</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="inquiries-history-table-body">
+              <tr>
+                <td colspan="4" class="text-center">Loading inquiry history...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-bottom">
+      <p>&copy; 2026 LuxeHaven Real Estate Portal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

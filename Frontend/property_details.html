@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxeHaven | Property Details</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+      <i class="fa-solid fa-house-chimney-window"></i> LuxeHaven
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-item">Home</a></li>
+      <li><a href="properties.html" class="nav-item">Properties</a></li>
+      <li><a href="bookings.html" class="nav-item">Book Visits</a></li>
+      <li><a href="inquiries.html" class="nav-item">Inquiries</a></li>
+      <li><a href="customer_dashboard.html" class="nav-item" id="nav-dashboard-link">Dashboard</a></li>
+      <li><a href="admin_dashboard.html" class="nav-item" id="nav-admin-link">Admin Panel</a></li>
+    </ul>
+    <div class="nav-buttons" id="nav-auth-buttons">
+      <a href="login.html" class="btn btn-secondary">Login</a>
+      <a href="register.html" class="btn btn-primary">Register</a>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="section-container" id="property-details-container">
+    <div class="loader"></div>
+    <!-- Script will inject the detail view content here dynamically -->
+  </main>
+
+  <!-- Schedule Booking Modal -->
+  <div class="modal" id="book-visit-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Schedule Property Visit</h3>
+        <button class="modal-close" id="book-modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="details-booking-form">
+          <div class="form-group">
+            <label for="book-prop-title">Property Title</label>
+            <input type="text" id="book-prop-title" readonly class="text-secondary">
+          </div>
+          <div class="form-group">
+            <label for="book-cust-name">Your Full Name</label>
+            <input type="text" id="book-cust-name" required placeholder="Enter your full name">
+          </div>
+          <div class="form-group">
+            <label for="book-date">Preferred Visit Date</label>
+            <input type="date" id="book-date" required>
+          </div>
+          <div class="form-group">
+            <label for="book-time">Preferred Visit Time</label>
+            <input type="time" id="book-time" required>
+          </div>
+          <div class="form-group">
+            <label for="book-agent-name">Assigned Agent</label>
+            <input type="text" id="book-agent-name" readonly class="text-secondary">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+            <i class="fa-solid fa-calendar-check"></i> Confirm Visit Booking
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Send Inquiry Modal -->
+  <div class="modal" id="send-inquiry-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Send Property Inquiry</h3>
+        <button class="modal-close" id="inquiry-modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="details-inquiry-form">
+          <div class="form-group">
+            <label for="inq-prop-title">Property Title</label>
+            <input type="text" id="inq-prop-title" readonly class="text-secondary">
+          </div>
+          <div class="form-group">
+            <label for="inq-cust-name">Your Full Name</label>
+            <input type="text" id="inq-cust-name" required placeholder="Enter your full name">
+          </div>
+          <div class="form-group">
+            <label for="inq-message">Message / Inquiry Details</label>
+            <textarea id="inq-message" required placeholder="e.g. Is home loan assistance available? What are the amenities?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+            <i class="fa-solid fa-paper-plane"></i> Submit Inquiry
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-bottom">
+      <p>&copy; 2026 LuxeHaven Real Estate Portal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

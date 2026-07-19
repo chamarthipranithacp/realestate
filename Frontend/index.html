@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxeHaven | Premium Real Estate Property Portal</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+      <i class="fa-solid fa-house-chimney-window"></i> LuxeHaven
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-item active">Home</a></li>
+      <li><a href="properties.html" class="nav-item">Properties</a></li>
+      <li><a href="bookings.html" class="nav-item">Book Visits</a></li>
+      <li><a href="inquiries.html" class="nav-item">Inquiries</a></li>
+      <li><a href="customer_dashboard.html" class="nav-item" id="nav-dashboard-link">Dashboard</a></li>
+      <li><a href="admin_dashboard.html" class="nav-item" id="nav-admin-link">Admin Panel</a></li>
+    </ul>
+    <div class="nav-buttons" id="nav-auth-buttons">
+      <!-- Buttons will be rendered dynamically by script.js -->
+      <a href="login.html" class="btn btn-secondary">Login</a>
+      <a href="register.html" class="btn btn-primary">Register</a>
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <header class="hero-section">
+    <h1 class="hero-title">Discover Your <span>Dream Space</span> With LuxeHaven</h1>
+    <p class="hero-subtitle">The ultimate destination to buy, rent, and list residential or commercial properties. Schedule visits and submit inquiries seamlessly.</p>
+    
+    <!-- Property Search with Advanced Filters -->
+    <div class="search-container">
+      <div class="search-field">
+        <label for="search-location"><i class="fa-solid fa-location-dot text-accent"></i> Location</label>
+        <input type="text" id="search-location" placeholder="e.g. Bangalore, Hyderabad">
+      </div>
+      <div class="search-field">
+        <label for="search-type"><i class="fa-solid fa-building text-accent"></i> Property Type</label>
+        <select id="search-type">
+          <option value="">Any Type</option>
+          <option value="Apartment">Apartment</option>
+          <option value="Villa">Villa</option>
+          <option value="Independent House">Independent House</option>
+          <option value="Commercial">Commercial</option>
+          <option value="Plot">Plot</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label for="search-price"><i class="fa-solid fa-indian-rupee-sign text-accent"></i> Max Price (₹)</label>
+        <select id="search-price">
+          <option value="">No Max</option>
+          <option value="5000000">Under 50 Lakhs</option>
+          <option value="10000000">Under 1 Crore</option>
+          <option value="20000000">Under 2 Crores</option>
+          <option value="50000000">Under 5 Crores</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" id="hero-search-btn" style="align-self: flex-end; padding: 0.8rem 2rem;">
+        <i class="fa-solid fa-magnifying-glass"></i> Search
+      </button>
+    </div>
+  </header>
+
+  <!-- Featured Properties Section -->
+  <main class="section-container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Featured Listings</h2>
+        <p class="section-subtitle">Handpicked luxury properties just for you</p>
+      </div>
+      <a href="properties.html" class="btn btn-outline">View All Properties <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <!-- Properties Grid -->
+    <div class="cards-grid" id="featured-properties-grid">
+      <!-- Loading indicator. Will be replaced by dynamic script content -->
+      <div class="loader"></div>
+    </div>
+  </main>
+
+  <!-- Google Maps Location & Portal Overview -->
+  <section class="section-container" style="background: rgba(19, 27, 46, 0.4); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; flex-wrap: wrap;">
+      <div>
+        <h2 class="section-title" style="margin-bottom: 1rem;">Experience Prime Locations</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">All our properties are situated in core transit hubs with direct access to top IT parks, schools, and health facilities. View locations dynamically on our active maps.</p>
+        <div style="display: flex; gap: 2rem;">
+          <div>
+            <h3 class="text-accent" style="font-size: 2.2rem; font-weight: 800;">500+</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Verified Properties</p>
+          </div>
+          <div>
+            <h3 class="text-accent" style="font-size: 2.2rem; font-weight: 800;">100+</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Certified Agents</p>
+          </div>
+          <div>
+            <h3 class="text-accent" style="font-size: 2.2rem; font-weight: 800;">10k+</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Happy Customers</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- OSM Map Mockup (Google Maps Integration simulation) -->
+      <div>
+        <div class="map-container">
+          <iframe 
+            width="100%" 
+            height="100%" 
+            frameborder="0" 
+            scrolling="no" 
+            marginheight="0" 
+            marginwidth="0" 
+            src="https://maps.google.com/maps?width=100%25&amp;height=300&amp;hl=en&amp;q=Bangalore+(LuxeHaven%20Headquarters)&amp;t=&amp;z=12&amp;ie=UTF8&amp;iwloc=B&amp;output=embed">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Property Comparison Drawer -->
+  <div class="comparison-drawer" id="comparison-drawer">
+    <div class="comparison-items" id="comparison-drawer-items">
+      <!-- Selected properties thumbnails will go here -->
+    </div>
+    <div style="display: flex; gap: 1rem;">
+      <button class="btn btn-secondary" id="comparison-clear-btn">Clear All</button>
+      <button class="btn btn-primary" id="comparison-compare-btn">Compare Now</button>
+    </div>
+  </div>
+
+  <!-- Comparison Modal -->
+  <div class="modal" id="comparison-modal">
+    <div class="modal-content" style="max-width: 900px;">
+      <div class="modal-header">
+        <h3>Property Comparison</h3>
+        <button class="modal-close" id="comparison-modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="comparison-modal-body">
+        <!-- Rendered comparison grid table -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>LuxeHaven</h3>
+        <p>LuxeHaven is a leading real estate property listing portal. We simplify searches, visits, and bookings to make finding your home a delightful experience.</p>
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem; font-size: 1.2rem;">
+          <a href="#" class="text-accent"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="text-accent"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="text-accent"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="text-accent"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="bookings.html">Book Visits</a></li>
+          <li><a href="inquiries.html">Inquiries</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Contact Us</h4>
+        <ul>
+          <li><i class="fa-solid fa-phone"></i> +91 98765 43210</li>
+          <li><i class="fa-solid fa-envelope"></i> contact@luxehaven.com</li>
+          <li><i class="fa-solid fa-location-dot"></i> 4th Block, Koramangala, Bangalore, India</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 LuxeHaven Real Estate Portal. All rights reserved.</p>
+      <p>Designed for excellence.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

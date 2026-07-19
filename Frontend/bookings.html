@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxeHaven | Schedule Visit</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+      <i class="fa-solid fa-house-chimney-window"></i> LuxeHaven
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-item">Home</a></li>
+      <li><a href="properties.html" class="nav-item">Properties</a></li>
+      <li><a href="bookings.html" class="nav-item active">Book Visits</a></li>
+      <li><a href="inquiries.html" class="nav-item">Inquiries</a></li>
+      <li><a href="customer_dashboard.html" class="nav-item" id="nav-dashboard-link">Dashboard</a></li>
+      <li><a href="admin_dashboard.html" class="nav-item" id="nav-admin-link">Admin Panel</a></li>
+    </ul>
+    <div class="nav-buttons" id="nav-auth-buttons">
+      <a href="login.html" class="btn btn-secondary">Login</a>
+      <a href="register.html" class="btn btn-primary">Register</a>
+    </div>
+  </nav>
+
+  <main class="section-container flex-row-center">
+    <div class="auth-wrapper" style="max-width: 580px;">
+      <div class="auth-header">
+        <h2>Schedule a Property Visit</h2>
+        <p>Book an accompanied visit with one of our expert real estate agents.</p>
+      </div>
+
+      <div id="booking-alert-error" class="badge badge-danger text-center hidden" style="width: 100%; padding: 0.8rem; margin-bottom: 1.5rem; border-radius: var(--radius-sm); text-transform: none;">
+        Error scheduling booking. Please log in first.
+      </div>
+      
+      <div id="booking-alert-success" class="badge badge-success text-center hidden" style="width: 100%; padding: 0.8rem; margin-bottom: 1.5rem; border-radius: var(--radius-sm); text-transform: none;">
+        Property visit scheduled successfully! Redirecting to Dashboard...
+      </div>
+
+      <form id="standalone-booking-form">
+        <div class="form-group">
+          <label for="book-cust-name-input">Customer Full Name</label>
+          <input type="text" id="book-cust-name-input" required placeholder="Your full name">
+        </div>
+        
+        <div class="form-group">
+          <label for="book-property-select">Select Property</label>
+          <select id="book-property-select" required>
+            <option value="">-- Choose a Property --</option>
+            <!-- Rendered dynamically -->
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="book-date-input">Visit Date</label>
+          <input type="date" id="book-date-input" required>
+        </div>
+
+        <div class="form-group">
+          <label for="book-time-input">Visit Time</label>
+          <input type="time" id="book-time-input" required>
+        </div>
+
+        <div class="form-group">
+          <label for="book-agent-select">Assigned Agent</label>
+          <select id="book-agent-select" required>
+            <option value="">-- Choose an Agent --</option>
+            <!-- Rendered dynamically -->
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.8rem; margin-top: 1rem;">
+          <i class="fa-solid fa-check"></i> Confirm Visit Booking
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-bottom">
+      <p>&copy; 2026 LuxeHaven Real Estate Portal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

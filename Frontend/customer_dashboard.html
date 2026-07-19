@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxeHaven | Customer Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+      <i class="fa-solid fa-house-chimney-window"></i> LuxeHaven
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-item">Home</a></li>
+      <li><a href="properties.html" class="nav-item">Properties</a></li>
+      <li><a href="bookings.html" class="nav-item">Book Visits</a></li>
+      <li><a href="inquiries.html" class="nav-item">Inquiries</a></li>
+      <li><a href="customer_dashboard.html" class="nav-item active" id="nav-dashboard-link">Dashboard</a></li>
+      <li><a href="admin_dashboard.html" class="nav-item" id="nav-admin-link">Admin Panel</a></li>
+    </ul>
+    <div class="nav-buttons" id="nav-auth-buttons">
+      <!-- Renders dynamically -->
+    </div>
+  </nav>
+
+  <!-- Dashboard Main Section -->
+  <main class="section-container">
+    <div class="section-header" style="border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 2rem;">
+      <div>
+        <h1 class="section-title">Welcome, <span id="dash-customer-name" class="text-accent">User</span></h1>
+        <p class="section-subtitle">Manage your wishlist, bookings, and inquiries here.</p>
+      </div>
+      <button class="btn btn-danger" id="logout-btn">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+
+    <!-- Stat Summary row -->
+    <div class="dashboard-stat-row">
+      <div class="stat-card">
+        <div>
+          <span class="stat-label">Saved Properties</span>
+          <div class="stat-num" id="stat-saved-count">0</div>
+        </div>
+        <i class="fa-solid fa-heart text-accent" style="font-size: 2rem;"></i>
+      </div>
+      <div class="stat-card">
+        <div>
+          <span class="stat-label">Total Bookings</span>
+          <div class="stat-num" id="stat-bookings-count">0</div>
+        </div>
+        <i class="fa-solid fa-calendar-days text-accent" style="font-size: 2rem;"></i>
+      </div>
+      <div class="stat-card">
+        <div>
+          <span class="stat-label">Inquiries Sent</span>
+          <div class="stat-num" id="stat-inquiries-count">0</div>
+        </div>
+        <i class="fa-solid fa-envelope-open-text text-accent" style="font-size: 2rem;"></i>
+      </div>
+    </div>
+
+    <!-- Dashboard Splits -->
+    <div class="dashboard-grid">
+      
+      <!-- Wishlist / Saved Properties -->
+      <section style="margin-bottom: 3rem;">
+        <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 1rem;">
+          <i class="fa-solid fa-heart" style="color: var(--color-danger);"></i> My Wishlist / Saved Properties
+        </h2>
+        <div class="cards-grid" id="dashboard-saved-properties-grid">
+          <!-- Loaded dynamically -->
+          <div class="text-secondary">No properties saved to your wishlist yet.</div>
+        </div>
+      </section>
+
+      <!-- Bookings Section -->
+      <section style="margin-bottom: 3rem;">
+        <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 1rem;">
+          <i class="fa-solid fa-calendar-check text-accent"></i> My Property Visit Bookings
+        </h2>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Property Title</th>
+                <th>Visit Date</th>
+                <th>Visit Time</th>
+                <th>Assigned Agent</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="dashboard-bookings-table-body">
+              <tr>
+                <td colspan="7" class="text-center">Loading bookings...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Inquiry History Section -->
+      <section style="margin-bottom: 3rem;">
+        <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 1rem;">
+          <i class="fa-solid fa-comments text-accent"></i> My Inquiry History
+        </h2>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Inquiry ID</th>
+                <th>Property Title</th>
+                <th>Message</th>
+                <th>Submitted Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="dashboard-inquiries-table-body">
+              <tr>
+                <td colspan="5" class="text-center">Loading inquiries...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Purchased / Rented Properties Section -->
+      <section>
+        <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 1rem;">
+          <i class="fa-solid fa-key text-accent"></i> Purchased & Rented Properties
+        </h2>
+        <div class="cards-grid" id="dashboard-purchased-properties-grid">
+          <!-- Loaded dynamically -->
+          <div class="text-secondary">No purchased or rented properties found yet. Complete a visit or finalize transaction with our agent.</div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-bottom">
+      <p>&copy; 2026 LuxeHaven Real Estate Portal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
